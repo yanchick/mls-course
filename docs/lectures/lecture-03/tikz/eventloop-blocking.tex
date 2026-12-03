@@ -1,0 +1,45 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{badred}{RGB}{190,70,70}
+\begin{document}
+\begin{tikzpicture}[
+  req/.style={draw=beamerblue, fill=beamerlight, thick, rounded corners=2pt,
+              minimum width=2.0cm, minimum height=0.8cm, align=center,
+              font=\scriptsize\sffamily},
+  seg/.style={font=\scriptsize\sffamily, align=center, inner sep=1pt},
+  arr/.style={-{Stealth[length=2mm]}, thick, black!60},
+  lab/.style={font=\scriptsize\sffamily, text=black!55}
+]
+% event loop axis
+\node[lab] at (-2.2, 0.3) {event loop};
+\draw[arr] (-2.0,0) -- (13.6,0);
+% request A blocks
+\node[req] (a) at (0,1.5) {запрос A};
+\node[req] (b) at (2.6,1.5) {запрос B};
+\node[req] (c) at (5.2,1.5) {запрос C};
+% sync db block for A: red bar covering everything
+\fill[badred!70] (1.2,0.1) rectangle (5.6,0.9);
+\node[seg, text=badred!70!black] at (3.4,-0.55) {синхронный запрос к БД = 40 мс:
+  цикл заблокирован для ВСЕХ};
+% A waits
+\node[seg, text=black!60] at (3.4,0.55) {запрос A ждёт БД};
+% after block, others start
+\node[seg, text=beamerdark] at (6.6,0.55) {← время потеряно →};
+% timeline arrow for B
+\draw[arr, beamerblue] (5.8,0.4) -- (8.4,0.4)
+  node[seg, text=beamerdark, below=1pt, midway] {запрос B обслуживается};
+\draw[arr, beamerblue] (8.4,0.4) -- (11.0,0.4)
+  node[seg, text=beamerdark, below=1pt, midway] {запрос C};
+% annotation
+\node[lab, text width=13cm, align=center] at (5.6,-1.7)
+  {20 параллельных пользователей, у каждого 40 мс БД: через синхронный драйвер — 800 мс простоя};
+\end{tikzpicture}
+\end{document}

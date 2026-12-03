@@ -1,0 +1,33 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{okgreen}{RGB}{70,140,80}
+\begin{document}
+\begin{tikzpicture}[
+  w/.style={draw=beamerblue, thick, rounded corners=2pt,
+            minimum width=2.3cm, minimum height=1.0cm, align=center,
+            font=\scriptsize\sffamily},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[w, draw=beamerdark, fill=beamerlight] (redis) at (0,0) {redis\\очередь};
+\node[w] (w1) at (4.2,1.6) {worker};
+\node[w] (w2) at (4.2,0) {worker};
+\node[w] (w3) at (4.2,-1.6) {worker (scale +1)};
+\draw[arr] (redis.east) -- (w1.west);
+\draw[arr] (redis.east) -- (w2.west);
+\draw[arr] (redis.east) -- (w3.west);
+% before/after note
+\node[lab] at (8.6,0.8) {backlog до: 120};
+\node[lab, text=okgreen!60!black] at (8.6,0.1) {backlog после: 12};
+\node[lab] at (8.6,-0.6) {измерение до/после (М9)};
+\node[lab, text=beamerblue] at (0,-2.6) {одна команда: --scale worker=4};
+\end{tikzpicture}
+\end{document}

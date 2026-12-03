@@ -1,0 +1,42 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{badred}{RGB}{190,70,70}
+\begin{document}
+\begin{tikzpicture}[
+  u/.style={draw=beamerblue, fill=beamerlight, thick, rounded corners=2pt,
+            minimum width=1.9cm, minimum height=0.7cm, align=center,
+            font=\tiny\sffamily},
+  arr/.style={-{Stealth[length=2mm]}, thick, black!60},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+% users on left
+\foreach \y/\n in {3.4/1, 2.4/2, 1.4/3, 0.4/4}{
+  \node[u] (u\n) at (0,\y) {user \n};
+}
+% api box
+\node[draw=beamerdark, fill=white, thick, rounded corners=2pt,
+      minimum width=1.6cm, minimum height=3.6cm, align=center,
+      font=\small\sffamily] (api) at (3.4,1.9) {FastAPI};
+\foreach \y/\n in {3.4/1, 2.4/2, 1.4/3, 0.4/4}{
+  \draw[arr] (u\n) -- ($(api.west)+(-0.05,\y-1.9)$);
+}
+% model block: occupies whole width for 30 s
+\fill[badred!75] (5.4,0.15) rectangle (13.0,3.65);
+\node[lab, text=white] at (9.2,1.9) {модель считает user 1:\\30 секунд};
+\node[lab, text=badred!70!black] at (9.2,4.3) {в это время user 2, 3, 4 ждут своей очереди};
+% responses late
+\draw[arr, badred] (13.0,3.4) -- (14.6,3.4) node[lab, text=badred!70!black, right=1pt] {ответ user 1};
+\draw[arr, badred] (13.0,2.4) -- (14.6,2.4) node[lab, text=badred!70!black, right=1pt] {user 2: +30 с};
+\draw[arr, badred] (13.0,1.4) -- (14.6,1.4) node[lab, text=badred!70!black, right=1pt] {user 3: +60 с};
+\draw[arr, badred] (13.0,0.4) -- (14.6,0.4) node[lab, text=badred!70!black, right=1pt] {user 4: +90 с};
+\node[lab] at (9.2,-0.6) {таймауты клиента отсекают всё, что правее};
+\end{tikzpicture}
+\end{document}

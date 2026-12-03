@@ -1,0 +1,32 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{okgreen}{RGB}{70,140,80}
+\definecolor{badred}{RGB}{190,70,70}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw=beamerblue, thick, rounded corners=2pt,
+              minimum width=3.4cm, minimum height=1.05cm, align=center,
+              font=\scriptsize\sffamily},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[box, fill=beamerlight] (body) at (0,0) {raw body\\байты события};
+\node[box] (sign) at (4.4,0) {HMAC-SHA256\\(секрет шлюза)};
+\node[box, fill=beamerblue, text=white] (cmp) at (8.8,0) {сравнение\\compare\_digest};
+\node[box, fill=okgreen!40, draw=okgreen] (ok) at (8.8,-2.0) {совпало → обрабатываем};
+\node[box, fill=badred!30, draw=badred] (no) at (4.4,-2.0) {не совпало → 403};
+\draw[arr] (body) -- (sign);
+\draw[arr] (sign) -- (cmp);
+\draw[arr] (cmp.south) -- (ok.north);
+\draw[arr] (sign.south) to[out=-30, in=30] (no.east);
+\node[lab] at (8.8,1.35) {секрет только у шлюза и нас —\\подделать подпись нечем};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,39 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\begin{document}
+\begin{tikzpicture}[
+  el/.style={draw=beamerblue, fill=beamerlight, thick, rounded corners=3pt,
+             text=beamerdark, font=\bfseries\sffamily, minimum width=30mm,
+             minimum height=10mm, align=center},
+  start/.style={draw=beamerblue, fill=beamerblue, thick, rounded corners=3pt,
+             text=white, font=\bfseries\sffamily, minimum width=30mm,
+             minimum height=10mm, align=center},
+  art/.style={font=\tiny\sffamily, text=black!70, align=center},
+  arr/.style={-{Stealth[length=3.5mm]}, very thick, beamerblue},
+  back/.style={-{Stealth[length=3.5mm]}, very thick, beamerdark, dashed}
+]
+\node[start] (idea) at (0,0) {Идея};
+\node[el] (spec) at (6,2.6) {Спека};
+\node[el] (plan) at (12,2.6) {План};
+\node[el] (code) at (12,-2.0) {Код};
+\node[el] (check) at (6,-2.0) {Проверка};
+\node[start] (deploy) at (0,-3.6) {Деплой};
+\draw[arr] (idea.east) -- (spec.west);
+\draw[arr] (spec.east) -- (plan.west);
+\draw[arr] (plan) -- (code);
+\draw[arr] (code) -- (check);
+\draw[arr] (check.east) -- ++(1.4,0) |- (deploy.west);
+\draw[back] (check.north) -- node[art, midway, right=1mm] {не сошлось:\\правим спеку} (spec.south);
+\node[art, below=2mm of spec] {что строим и\\что считаем успехом};
+\node[art, below=2mm of plan] {как разбить\\на шаги};
+\node[art, above=2mm of code] {руками или\\агентом};
+\node[art, below=2mm of check] {тесты, ревью,\\приёмка};
+\end{tikzpicture}
+\end{document}

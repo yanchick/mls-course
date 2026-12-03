@@ -1,0 +1,32 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{badred}{RGB}{190,70,70}
+\begin{document}
+\begin{tikzpicture}[
+  st/.style={draw=beamerblue, thick, rounded corners=2pt,
+             minimum width=3.0cm, minimum height=1.0cm, align=center,
+             font=\scriptsize\sffamily},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[st, fill=beamerlight] (m) at (0,0) {метрика пересекла\\порог на 10 мин};
+\node[st] (rule) at (4.4,0) {правило алерта\\(yaml)};
+\node[st] (am) at (8.8,0) {Alertmanager\\группировка};
+\node[st, fill=beamerblue, text=white] (tg) at (13.0,0) {Telegram\\дежурному};
+\draw[arr] (m) -- (rule);
+\draw[arr] (rule) -- (am);
+\draw[arr] (am) -- (tg);
+\node[st, fill=badred!30, draw=badred] (noise) at (8.8,-2.2) {шум: 20 сообщений\\об одном инциденте};
+\draw[arr, badred] (noise.north) -- (am.south);
+\node[lab, text=badred!70!black] at (8.8,-3.2) {group\_wait + repeat\_interval — от этого лечит};
+\node[lab] at (13.0,-1.35) {runbook-ссылка\\в каждом сообщении};
+\end{tikzpicture}
+\end{document}

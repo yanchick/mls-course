@@ -1,0 +1,36 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{budgetred}{RGB}{205,110,110}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=2.5mm]}, thick, black!60},
+  bar/.style={fill=beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\draw[axis] (0,0) -- (11.2,0);
+\draw[axis] (0,0) -- (0,4.6);
+% histogram bars: most fast
+\foreach \x/\h in {0.8/0.6, 1.6/2.6, 2.4/3.6, 3.2/2.8, 4.0/1.4, 4.8/0.7, 5.6/0.4, 6.4/0.3, 7.2/0.2, 8.0/0.15, 8.8/0.1}
+  \fill[bar] (\x-0.3,0) rectangle (\x+0.3,\h);
+% budget line
+\draw[budgetred, dashed, thick] (8.4,0) -- (8.4,4.4)
+  node[lab, above=2pt, text=budgetred] {бюджет\\100 мс};
+% markers
+\draw[beamerblue, thick] (3.0,0) -- (3.0,-0.15) node[lab, below=1pt] {p50 = 12 мс};
+\draw[beamerdark, thick] (7.4,0) -- (7.4,-0.15) node[lab, below=1pt] {p95 = 78 мс};
+\draw[budgetred, thick] (9.4,0) -- (9.4,-0.15) node[lab, below=1pt, text=budgetred] {p99};
+% labels
+\node[lab] at (10.6,4.4) {кол-во\\запросов};
+\node[lab] at (5.4,-1.35) {латентность одного predict, мс};
+% annotation
+\node[lab, text=budgetred] at (1.6,4.0) {5\% запросов правее p95, они и определяют бюджет};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,36 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermidblue}{RGB}{127,166,220}
+\begin{document}
+\begin{tikzpicture}[
+  cell/.style={draw=beamerblue, thick, text=white, font=\bfseries\sffamily\small,
+             minimum width=13mm, minimum height=10mm, align=center, rounded corners=1.5pt},
+  leg/.style={font=\tiny\sffamily, text=black!70, align=center, anchor=west}
+]
+% М0: только спека
+\node[cell, fill=white, text=beamerdark] (m0) at (0,0) {М0};
+\foreach \x/\n in {1.4/М1, 2.8/М2, 4.2/М3} {
+  \node[cell, fill=beamerblue] (c\n) at (\x,0) {\n};
+}
+\foreach \x/\n in {5.6/М4, 7.0/М5, 8.4/М6, 9.8/М7} {
+  \node[cell, fill=beamermidblue] (c\n) at (\x,0) {\n};
+}
+\foreach \x/\n in {11.2/М8, 12.6/М9, 14.0/М10} {
+  \node[cell, fill=beamerlight, text=beamerdark] (c\n) at (\x,0) {\n};
+}
+% подписи групп
+\node[leg] at (0,-1.05) {\textbf{только спека}\\PRD, кода нет};
+\node[leg] at (2.1,-1.05) {\textbf{руками}\\спека и код\\пишет студент};
+\node[leg] at (7.7,-1.05) {\textbf{агент + ревью}\\студент пишет спеку,\\агент — код};
+\node[leg] at (12.6,-1.05) {\textbf{агент + тесты/CI}\\агент кодит,\\тесты страхуют};
+% стрелка времени
+\draw[-{Stealth[length=3mm]}, very thick, black!50] (0,-1.9) -- (15,-1.9) node[leg, below left=0mm and 3mm] {недели 1--10};
+\end{tikzpicture}
+\end{document}

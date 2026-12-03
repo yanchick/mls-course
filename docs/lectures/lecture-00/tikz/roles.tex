@@ -1,0 +1,34 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\begin{document}
+\begin{tikzpicture}[
+  head/.style={draw=beamerblue, fill=beamerblue, thick, rounded corners=3pt,
+             text=white, font=\bfseries\sffamily, minimum width=64mm,
+             minimum height=9mm, align=center},
+  item/.style={draw=beamerblue, fill=beamerlight, thick, rounded corners=2pt,
+             text=beamerdark, font=\scriptsize\sffamily, minimum width=64mm,
+             minimum height=8.5mm, align=center},
+  mid/.style={draw=beamerblue, thick, dashed, rounded corners=3pt,
+             text=beamerdark, font=\scriptsize\sffamily, minimum width=42mm,
+             align=center, fill=white}
+]
+\node[head] (s) {Студент\\ \scriptsize автор замысла и контролёр};
+\node[head, right=22mm of s] (a) {AI-агент\\ \scriptsize исполнитель чернового труда};
+\node[item, below=4mm of s] (s1) {формулирует идею и спеку};
+\node[item, below=3mm of s1] (s2) {ревьюит сгенерированный код};
+\node[item, below=3mm of s2] (s3) {запускает тесты и проверяет};
+\node[item, below=3mm of s3] (s4) {объясняет и модифицирует};
+\node[item, below=4mm of a] (a1) {генерирует код и тесты по спеке};
+\node[item, below=3mm of a1] (a2) {ищет расхождения со спекой};
+\node[item, below=3mm of a2] (a3) {делает рутину: миграции, CI, Docker};
+\node[item, below=3mm of a3] (a4) {быстро даёт варианты решений};
+\node[mid] at ($(s.south east)!0.5!(a.south west)+(0,-3.0)$) {Спека — договор\\ между ними};
+\end{tikzpicture}
+\end{document}

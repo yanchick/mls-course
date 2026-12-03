@@ -1,0 +1,38 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{badred}{RGB}{190,70,70}
+\definecolor{okgreen}{RGB}{70,140,80}
+\begin{document}
+\begin{tikzpicture}[
+  try/.style={draw=beamerblue, thick, rounded corners=2pt,
+              minimum width=1.75cm, minimum height=0.85cm, align=center,
+              font=\tiny\sffamily},
+  ok/.style={try, fill=okgreen!40},
+  bad/.style={try, fill=badred!30},
+  arr/.style={-{Stealth[length=2mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+% timeline
+\draw[-{Stealth[length=2.5mm]}, thick, black!60] (-0.4,0) -- (13.4,0);
+% attempts
+\node[bad] (a1) at (0.6,1.1) {попытка 1};
+\node[bad] (a2) at (3.4,1.1) {попытка 2};
+\node[bad] (a3) at (6.4,1.1) {попытка 3};
+\node[ok] (a4) at (9.8,1.1) {попытка 4};
+% pauses
+\draw[arr] (a1.south) to[out=-40, in=-140] node[lab, below, midway] {2 с} (a2.south);
+\draw[arr] (a2.south) to[out=-40, in=-140] node[lab, below, midway] {4 с} (a3.south);
+\draw[arr] (a3.south) to[out=-40, in=-140] node[lab, below, midway] {8 с} (a4.south);
+% max label
+\node[lab] at (12.4,1.1) {макс.\\4 попытки};
+\node[lab] at (6.9,-1.3) {backoff = 2 · 2\textsuperscript{n} + jitter: внешняя причина успевает исчезнуть};
+\end{tikzpicture}
+\end{document}

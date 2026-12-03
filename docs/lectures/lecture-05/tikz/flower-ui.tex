@@ -1,0 +1,53 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{okgreen}{RGB}{70,140,80}
+\definecolor{badred}{RGB}{190,70,70}
+\definecolor{warny}{RGB}{235,190,90}
+\begin{document}
+\begin{tikzpicture}[
+  cell/.style={draw=beamerdark, thick, rounded corners=2pt, fill=white,
+               minimum width=2.2cm, minimum height=0.75cm, align=center,
+               font=\tiny\sffamily},
+  hdr/.style={font=\small\sffamily\bfseries, text=white, fill=beamerblue,
+              minimum width=2.2cm, minimum height=0.55cm, align=center},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+% browser frame
+\draw[beamerblue, thick, rounded corners=4pt] (-0.6,-2.6) rectangle (13.6,3.0);
+\node[lab, text=beamerblue] at (-0.05,2.75) {Flower :5555};
+\node[cell, fill=beamerlight] (t) at (0,1.9) {task id};
+\node[cell, fill=beamerlight] (n) at (2.6,1.9) {имя};
+\node[cell, fill=beamerlight] (s) at (5.2,1.9) {статус};
+\node[cell, fill=beamerlight] (w) at (7.8,1.9) {воркер};
+\node[cell, fill=beamerlight] (d) at (10.4,1.9) {время};
+% rows
+\node[cell] (r1) at (0,1.0) {ab-77};
+\node[cell] at (2.6,1.0) {ml.process};
+\node[cell, fill=okgreen!35] at (5.2,1.0) {SUCCESS};
+\node[cell] at (7.8,1.0) {worker-1};
+\node[cell] at (10.4,1.0) {3.2 с};
+\node[cell] (r2) at (0,0.2) {cd-15};
+\node[cell] at (2.6,0.2) {ml.process};
+\node[cell, fill=warny!45] at (5.2,0.2) {RETRY};
+\node[cell] at (7.8,0.2) {worker-2};
+\node[cell] at (10.4,0.2) {попытка 2/4};
+\node[cell] (r3) at (0,-0.6) {ee-03};
+\node[cell] at (2.6,-0.6) {ml.process};
+\node[cell, fill=badred!40] at (5.2,-0.6) {FAILURE};
+\node[cell] at (7.8,-0.6) {worker-1};
+\node[cell] at (10.4,-0.6) {4/4};
+% workers summary
+\node[cell, fill=beamerlight] (ws) at (12.6,0.9) {воркеры: 3\\online};
+% legend
+\node[lab] at (2.4,-1.7) {зелёный — успех · жёлтый — retry в полёте · красный — исчерпан};
+\node[lab, text=beamerblue] at (2.4,-2.25) {источник правды о том, что происходит прямо сейчас};
+\end{tikzpicture}
+\end{document}

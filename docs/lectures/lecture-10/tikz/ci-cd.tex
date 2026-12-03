@@ -1,0 +1,38 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{okgreen}{RGB}{70,140,80}
+\definecolor{badred}{RGB}{190,70,70}
+\begin{document}
+\begin{tikzpicture}[
+  st/.style={draw=beamerblue, thick, rounded corners=2pt,
+             minimum width=2.55cm, minimum height=1.05cm, align=center,
+             font=\scriptsize\sffamily},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[st, fill=beamerlight] (commit) at (0,0) {git push\\(sha)};
+\node[st] (build) at (3.2,1.3) {CI: test};
+\node[st] (img) at (3.2,0) {build образа\\тег sha};
+\node[st] (push) at (3.2,-1.3) {push в реестр};
+\node[st] (deploy) at (7.0,0) {deploy.sh:\\pull + up};
+\node[st, fill=okgreen!45] (health) at (10.6,0.9) {health 200};
+\node[st, fill=badred!35, draw=badred] (roll) at (10.6,-1.1) {откат\\на prev-sha};
+\draw[arr] (commit.east) -- (build.west);
+\draw[arr] (commit.east) -- (img.west);
+\draw[arr] (commit.east) -- (push.west);
+\draw[arr] (build.east) -- (deploy.west);
+\draw[arr] (img.east) -- (deploy.west);
+\draw[arr] (push.east) -- (deploy.west);
+\draw[arr] (deploy.east) -- (health.west);
+\draw[arr, badred] (deploy.south) to[out=-30, in=170] (roll.west);
+\node[lab] at (5.2,2.2) {один sha на всех стадиях};
+\end{tikzpicture}
+\end{document}

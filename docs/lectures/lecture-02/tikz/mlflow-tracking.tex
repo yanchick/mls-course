@@ -1,0 +1,39 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\begin{document}
+\begin{tikzpicture}[
+  exp/.style={draw=beamerblue, fill=white, thick, rounded corners=2pt,
+              minimum width=3.3cm, minimum height=0.85cm, align=left,
+              font=\scriptsize\sffamily},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  hdr/.style={font=\small\sffamily\bfseries, text=white, fill=beamerblue,
+              minimum width=3.3cm, minimum height=0.55cm, align=center}
+]
+\node[hdr] (h) at (0,3.4) {эксперимент};
+\node[hdr, minimum width=4.6cm] (hp) at (5.0,3.4) {параметры};
+\node[hdr, minimum width=3.6cm] (hm) at (10.1,3.4) {метрики};
+\node[hdr, minimum width=3.3cm] (ha) at (14.9,3.4) {артефакт};
+\node[exp, text width=3.0cm] (e1) at (0,2.2) {run 12\\seed 42};
+\node[exp, text width=4.3cm] (p1) at (5.0,2.2) {C=1.0\\max\_feat=50k};
+\node[exp, text width=3.3cm] (m1) at (10.1,2.2) {acc=0.89\\f1m=0.84};
+\node[exp, text width=3.0cm] (a1) at (14.9,2.2) {v1.joblib};
+\node[exp, text width=3.0cm] (e2) at (0,0.9) {run 13\\seed 42};
+\node[exp, text width=4.3cm] (p2) at (5.0,0.9) {C=10\\max\_feat=50k};
+\node[exp, text width=3.3cm] (m2) at (10.1,0.9) {acc=0.87\\f1m=0.82};
+\node[exp, text width=3.0cm] (a2) at (14.9,0.9) {v2.joblib};
+\node[exp, text width=3.0cm] (e3) at (0,-0.4) {run 14\\seed 42};
+\node[exp, text width=4.3cm] (p3) at (5.0,-0.4) {C=1.0\\max\_feat=100k};
+\node[exp, text width=3.3cm] (m3) at (10.1,-0.4) {acc=0.91\\f1m=0.86};
+\node[exp, text width=3.0cm, fill=beamerlight] (a3) at (14.9,-0.4) {v3.joblib};
+\draw[arr] (m3.south) to[out=-70, in=-110]
+  node[font=\scriptsize\sffamily, text=beamerblue, below=2pt] {регистрация production} (a3.south);
+\end{tikzpicture}
+\end{document}

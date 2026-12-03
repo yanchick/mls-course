@@ -1,0 +1,33 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{okgreen}{RGB}{70,140,80}
+\begin{document}
+\begin{tikzpicture}[
+  st/.style={draw=beamerblue, thick, rounded corners=2pt,
+             minimum width=2.7cm, minimum height=1.0cm, align=center,
+             font=\scriptsize\sffamily},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[st] (cron) at (0,0) {cron / таймер\\каждые 6 часов};
+\node[st] (dump) at (4.2,0) {pg\_dump\\gzip};
+\node[st] (tmp) at (8.0,0) {локальная копия\\7 дней};
+\node[st, fill=okgreen!40] (s3) at (12.0,0) {Object Storage\\90 дней};
+\draw[arr] (cron) -- (dump);
+\draw[arr] (dump) -- (tmp);
+\draw[arr] (tmp) -- (s3);
+% restore path
+\node[st, fill=beamerlight] (restore) at (8.0,-2.2) {restore-скрипт\\на test-контур};
+\draw[arr, beamermid, dashed] (s3.south) to[out=-90, in=-20]
+  node[lab, below, midway] {квартальная репетиция} (restore.east);
+\node[lab] at (12.0,-1.4) {восстановление\\репетируется};
+\end{tikzpicture}
+\end{document}

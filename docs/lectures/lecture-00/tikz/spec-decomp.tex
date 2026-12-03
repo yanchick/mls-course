@@ -1,0 +1,33 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\begin{document}
+\begin{tikzpicture}[
+  root/.style={draw=beamerblue, fill=beamerblue, thick, rounded corners=3pt,
+             text=white, font=\bfseries\sffamily, minimum width=40mm,
+             minimum height=10mm, align=center},
+  node/.style={draw=beamerblue, fill=beamerlight, thick, rounded corners=3pt,
+             text=beamerdark, font=\sffamily, minimum width=30mm,
+             minimum height=9mm, align=center},
+  prd/.style={draw=beamerblue, fill=beamerlight, thick, rounded corners=3pt,
+             text=beamerdark, font=\bfseries\sffamily, minimum width=40mm,
+             minimum height=10mm, align=center},
+  mod/.style={font=\tiny\sffamily, text=black!65},
+  arr/.style={-{Stealth[length=3mm]}, very thick, beamerblue}
+]
+\node[root] (idea) at (0,0) {Идея продукта};
+\node[prd] (prd) at (0,-1.9) {PRD-лайт (Практика 0)};
+\draw[arr] (idea) -- (prd);
+\foreach \x/\n/\m in {-6/Архитектура/М1, -4/ML-пайплайн/М2, -2/БД и миграции/М3, 0/Auth/М4, 2/Очередь/М5, 4/Биллинг/М6, 6/Интерфейсы/М7} {
+  \node[node] (s\n) at (\x,-4.4) {\n};
+  \node[mod] at (\x,-5.5) {\m};
+  \draw[arr] (prd.south) -- (s\n.north);
+}
+\end{tikzpicture}
+\end{document}

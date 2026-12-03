@@ -1,0 +1,40 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\begin{document}
+\begin{tikzpicture}[
+  stage/.style={draw=beamerblue, fill=beamerlight, thick, rounded corners=2pt,
+                minimum width=2.35cm, minimum height=1.1cm, align=center,
+                font=\small\sffamily},
+  art/.style={font=\scriptsize\sffamily, text=beamermid, align=center},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue}
+]
+\node[stage] (load) {Датасет\\загрузка};
+\node[stage, right=0.8cm of load] (clean) {Очистка\\dedupe};
+\node[stage, right=0.8cm of clean] (split) {Split\\seed=42};
+\node[stage, right=0.8cm of split] (fit) {Обучение\\Pipeline};
+\node[stage, right=0.8cm of fit] (eval) {Оценка\\test};
+\node[stage, right=0.8cm of eval] (save) {Сохранение\\v1};
+\node[stage, right=0.8cm of save] (log) {MLflow\\лог};
+\draw[arr] (load) -- (clean);
+\draw[arr] (clean) -- (split);
+\draw[arr] (split) -- (fit);
+\draw[arr] (fit) -- (eval);
+\draw[arr] (eval) -- (save);
+\draw[arr] (save) -- (log);
+% artifacts under each stage
+\node[art, below=0.7cm of load] {data/raw};
+\node[art, below=0.7cm of clean] {data/clean};
+\node[art, below=0.7cm of split] {idx.json};
+\node[art, below=0.7cm of fit] {weights};
+\node[art, below=0.7cm of eval] {report};
+\node[art, below=0.7cm of save] {v1/*.joblib};
+\node[art, below=0.7cm of log] {run\_id};
+\end{tikzpicture}
+\end{document}

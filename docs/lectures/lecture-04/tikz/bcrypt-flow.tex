@@ -1,0 +1,36 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\begin{document}
+\begin{tikzpicture}[
+  st/.style={draw=beamerblue, thick, rounded corners=2pt,
+               minimum width=3.2cm, minimum height=1.1cm, align=center,
+               font=\small\sffamily},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[st, fill=beamerlight] (pw) at (0,0) {пароль\\(открытый текст)};
+\node[st] (salt) at (4.2,0) {+ соль\\случайная};
+\node[st, fill=beamerblue, text=white] (hash) at (8.4,0) {bcrypt\\$\times 2^{12}$ раундов};
+\node[st, fill=white] (store) at (12.6,0) {hash + salt\\в таблицу};
+\draw[arr] (pw) -- (salt);
+\draw[arr] (salt) -- (hash);
+\draw[arr] (hash) -- (store);
+% verify path below
+\node[st, fill=beamerlight] (try) at (8.4,-2.4) {пароль при входе};
+\node[st] (cmp) at (12.6,-2.4) {bcrypt.verify};
+\draw[arr] (try) -- (cmp);
+\draw[arr] (store.south) to[out=-90, in=90]
+  node[lab, right=3pt] {достали hash+salt} (cmp.north);
+\node[lab] at (15.1,-2.4) {совпало?\\→ впустили};
+% salt reuse note
+\node[lab, text=beamerdark] at (2.1,-2.4) {одинаковые пароли →\\разные хеши (соли разные)};
+\end{tikzpicture}
+\end{document}

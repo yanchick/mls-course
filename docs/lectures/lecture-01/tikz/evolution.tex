@@ -1,0 +1,33 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\begin{document}
+\begin{tikzpicture}[
+  stage/.style={draw=beamerblue, thick, rounded corners=2pt,
+                minimum width=3.2cm, minimum height=2.3cm, align=center,
+                font=\small\sffamily},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=black!55, align=center},
+  note/.style={font=\scriptsize\sffamily, text=beamerblue, align=center}
+]
+\node[stage, fill=beamerlight] (mono) at (0,0)
+  {\textbf{Монолит}\\[3pt]\tiny один процесс\\один main.py\\одна БД};
+\node[stage] (modu) at (5.6,0)
+  {\textbf{Модульный}\\[1pt]\textbf{монолит}\\[3pt]{\tiny один процесс, границ пакетов, БД}};
+\node[stage] (micro) at (11.2,0)
+  {\textbf{Микро-}\\[1pt]\textbf{сервисы}\\[3pt]{\tiny N процессов, деплоев, БД}};
+\draw[arr] (mono.east) -- (modu.west)
+  node[lab, above, midway] {нагрузка растёт};
+\draw[arr] (modu.east) -- (micro.west)
+  node[lab, above, midway] {команда выросла};
+\node[note] at (2.8,-1.9) {вырезаем границу};
+\node[note] at (8.4,-1.9) {выносим модуль};
+\node[lab, text width=14cm, align=center] at (5.6,-2.9)
+  {не «выбор навсегда», а движение по нагрузке и команде};
+\end{tikzpicture}
+\end{document}

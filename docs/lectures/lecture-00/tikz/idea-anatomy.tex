@@ -1,0 +1,36 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\begin{document}
+\begin{tikzpicture}[
+  el/.style={draw=beamerblue, fill=beamerlight, thick, rounded corners=3pt,
+             text=beamerdark, font=\sffamily, minimum width=52mm,
+             minimum height=9mm, align=center},
+  goal/.style={draw=beamerblue, fill=beamerblue, thick, rounded corners=3pt,
+             text=white, font=\bfseries\sffamily, minimum width=52mm,
+             minimum height=9mm, align=center},
+  q/.style={font=\scriptsize\sffamily, text=black!70, align=right, anchor=east},
+  arr/.style={-{Stealth[length=3mm]}, very thick, beamerblue}
+]
+\node[el] (cza) {Сегмент ЦА};
+\node[el, below=7mm of cza] (bol) {Боль пользователя};
+\node[el, below=7mm of bol] (sol) {Решение (сервис)};
+\node[goal, below=7mm of sol] (vp) {Ценностное предложение};
+\node[el, below=7mm of vp] (mon) {Модель монетизации};
+\draw[arr] (cza) -- (bol);
+\draw[arr] (bol) -- (sol);
+\draw[arr] (sol) -- (vp);
+\draw[arr] (vp) -- (mon);
+\node[q] at ([xshift=-7mm]cza.west) {Кто именно?};
+\node[q] at ([xshift=-7mm]bol.west) {Чего не хватает?};
+\node[q] at ([xshift=-7mm]sol.west) {Что мы делаем?};
+\node[q] at ([xshift=-7mm]vp.west) {Почему это лучше?};
+\node[q] at ([xshift=-7mm]mon.west) {Как платят?};
+\end{tikzpicture}
+\end{document}

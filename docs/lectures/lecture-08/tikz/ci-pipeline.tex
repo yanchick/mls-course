@@ -1,0 +1,38 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{okgreen}{RGB}{70,140,80}
+\definecolor{badred}{RGB}{190,70,70}
+\begin{document}
+\begin{tikzpicture}[
+  st/.style={draw=beamerblue, thick, rounded corners=2pt,
+             minimum width=2.5cm, minimum height=1.0cm, align=center,
+             font=\scriptsize\sffamily},
+  ok/.style={st, fill=okgreen!45},
+  bad/.style={st, fill=badred!35},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[st, fill=beamerlight] (pr) at (0,0) {push / PR};
+\node[st] (lint) at (3.4,1.4) {lint: ruff};
+\node[st] (test) at (3.4,0) {test: pytest\\покрытие > 70\%};
+\node[st] (build) at (3.4,-1.4) {build: docker};
+\node[ok] (green) at (7.2,0) {зелёный PR\\→ мерж разрешён};
+\node[bad] (red) at (7.2,-2.6) {красный PR\\→ мерж запрещён};
+\draw[arr] (pr.east) -- (lint.west);
+\draw[arr] (pr.east) -- (test.west);
+\draw[arr] (pr.east) -- (build.west);
+\draw[arr] (lint.east) -- (green.west);
+\draw[arr] (test.east) -- (green.west);
+\draw[arr] (build.east) -- (green.west);
+\draw[arr, badred] (build.south) to[out=-60, in=180] (red.west);
+\node[lab] at (10.3,0) {образ с тегом\\git-sha → артефакт};
+\end{tikzpicture}
+\end{document}

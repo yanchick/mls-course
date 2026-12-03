@@ -1,0 +1,39 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\begin{document}
+\begin{tikzpicture}[
+  svc/.style={draw=beamerblue, thick, rounded corners=2pt,
+              minimum width=2.6cm, minimum height=1.0cm, align=center,
+              font=\scriptsize\sffamily},
+  dark/.style={svc, fill=beamerblue, text=white},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[svc] (user) at (0,3.2) {пользователь};
+\node[svc, draw=beamerdark] (api) at (4.6,3.2) {api :8000};
+\node[svc] (flower) at (9.2,3.2) {flower :5555};
+\node[svc] (worker1) at (4.6,1.2) {worker ×2};
+\node[svc] (redis) at (9.2,1.2) {redis};
+\node[svc] (pg) at (4.6,-0.8) {postgres};
+\node[svc, draw=beamermid] (vol) at (9.2,-0.8) {volumes\\pgdata, reports};
+% network box
+\begin{scope}[on background layer]
+\node[draw=beamermid, dashed, thick, rounded corners=4pt,
+      fit={(pg)(worker1)(redis)(vol)(flower)}, inner sep=14pt] (net) {};
+\end{scope}
+\node[lab, text=beamerblue] at (7.0,-2.1) {сеть compose: имена вместо IP};
+\draw[arr] (user) -- node[lab, above, midway] {:8000 наружу} (api);
+\draw[arr] (api) -- (worker1);
+\draw[arr] (worker1) -- (pg);
+\draw[arr] (worker1) -- node[lab, below right=1pt] {очередь} (redis);
+\draw[arr] (redis) -- (flower);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,33 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\begin{document}
+\begin{tikzpicture}[
+  page/.style={draw=beamerblue, thick, rounded corners=2pt,
+               minimum width=2.9cm, minimum height=1.15cm, align=center,
+               font=\small\sffamily},
+  dark/.style={page, fill=beamerblue, text=white},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  flow/.style={-{Stealth[length=2.5mm]}, thick, beamermid, dashed},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[dark] (login) at (0,0) {login};
+\node[page] (dash) at (4.0,0) {dashboard\\{\tiny\ баланс, метрики}};
+\node[page] (new) at (8.0,1.4) {new\_request\\{\tiny\ CSV, submit}};
+\node[page] (hist) at (8.0,-1.4) {history\\{\tiny\ фильтры, скачать}};
+\node[page] (bill) at (12.0,0) {billing\\{\tiny\ пакеты, покупка}};
+\draw[arr] (login) -- (dash);
+\draw[arr] (dash) -- node[lab, above left, sloped] {задача} (new);
+\draw[arr] (dash) -- node[lab, below left, sloped] {история} (hist);
+\draw[arr] (dash) -- node[lab, above, midway] {деньги} (bill);
+\draw[flow] (new) to[out=-20, in=20] node[lab, above right, sloped] {polling статуса} (hist);
+\draw[flow] (bill) to[out=-135, in=-45] node[lab, below, midway] {баланс вырос} (dash);
+\end{tikzpicture}
+\end{document}

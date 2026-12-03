@@ -1,0 +1,43 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={font=\scriptsize\sffamily, text=black!60},
+  stage/.style={draw=beamerblue, fill=beamerblue, thick, rounded corners=3pt,
+             text=white, font=\bfseries\sffamily\scriptsize, align=center,
+             inner sep=3pt},
+  note/.style={font=\tiny\sffamily, text=black!70, align=center},
+  line/.style={dashed, beamerdark, thin}
+]
+% оси
+\draw[->, thick, black!50] (-0.3,0) -- (14.6,0) node[axis, below right=1mm] {время};
+\draw[->, thick, black!50] (0,-0.3) -- (0,4.2) node[axis, left=2mm] {ценность};
+% кривая
+\draw[very thick, beamerblue] (0.2,0.15) .. controls (2.2,0.35) and (4.0,0.6)
+  .. (5.6,1.4) .. controls (7.6,2.4) and (10.2,3.4) .. (14.2,3.75);
+% стадии
+\node[stage] (a) at (1.1,0.75) {Идея};
+\node[stage] (b) at (4.1,1.15) {MVP};
+\node[stage] (c) at (6.9,2.15) {Запуск};
+\node[stage] (d) at (10.3,3.25) {Рост};
+\node[stage] (e) at (13.4,3.35) {Зрелость};
+\draw[line] (a) -- (1.1,-0.02);
+\draw[line] (b) -- (4.1,-0.02);
+\draw[line] (c) -- (6.9,-0.02);
+\draw[line] (d) -- (10.3,-0.02);
+\draw[line] (e) -- (13.4,-0.02);
+% подписи недель
+\node[note] at (1.1,-0.55) {нед. 1\\PRD-лайт};
+\node[note] at (4.1,-0.55) {нед. 2--6\\ядро сервиса};
+\node[note] at (6.9,-0.55) {нед. 7--10\\всё работает};
+\node[note] at (10.3,-0.55) {нед. 11--12\\доработка};
+\node[note] at (13.4,-0.55) {нед. 14\\защита};
+\end{tikzpicture}
+\end{document}

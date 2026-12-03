@@ -1,0 +1,42 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{okgreen}{RGB}{70,140,80}
+\begin{document}
+\begin{tikzpicture}[
+  panel/.style={draw=beamerblue, thick, rounded corners=2pt,
+                minimum width=4.2cm, minimum height=1.0cm, align=center,
+                font=\scriptsize\sffamily},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+% header
+\node[draw=beamerdark, fill=beamerlight, thick, rounded corners=2pt,
+      minimum width=15.4cm, minimum height=0.7cm, align=center,
+      font=\small\sffamily\bfseries] (hdr) at (7.7,3.2)
+  {Grafana — mlsvc · обзор};
+% panels row 1
+\node[panel, fill=beamerlight] (rps) at (2.2,1.9) {RPS\\{\tiny\ rate(http\_requests\_total)}};
+\node[panel, fill=beamerlight] (lat) at (7.7,1.9) {p95 latency\\{\tiny\ histogram\_quantile}};
+\node[panel, fill=beamerlight] (err) at (13.2,1.9) {Errors\\{\tiny\ 5xx rate}};
+% panels row 2
+\node[panel] (cred) at (2.2,0.5) {Кредиты/час\\{\tiny\ ml\_credits\_spent}};
+\node[panel] (queue) at (7.7,0.5) {Queue backlog\\{\tiny\ gauge}};
+\node[panel] (conv) at (13.2,0.5) {429 подс\\{\tiny\ submits\_rejected}};
+% mini sparkline in RPS panel
+\draw[okgreen, thick] (0.6,1.35) -- (1.4,1.25) -- (2.0,1.45) -- (2.9,1.3) -- (3.7,1.4);
+% annotations
+\node[lab] at (2.2,-0.5) {живой трафик?};
+\node[lab] at (7.7,-0.5) {в бюджете 2 с?};
+\node[lab] at (13.2,-0.5) {что сломалось?};
+\node[lab] at (2.2,1.25) {};
+\node[lab, text=beamerblue] at (7.7,-1.3) {одна страница — вся правда о сервисе};
+\end{tikzpicture}
+\end{document}

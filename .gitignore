@@ -1,0 +1,7 @@
+site/
+.venv/
+__pycache__/
+node_modules/
+docs/assets/slides/
+.cache/
+.DS_Store

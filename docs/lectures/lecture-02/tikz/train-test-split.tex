@@ -1,0 +1,37 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\begin{document}
+\begin{tikzpicture}[
+  part/.style={draw=beamerblue, thick, minimum height=1.2cm, align=center,
+               font=\small\sffamily},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue}
+]
+% bar: train | val | test proportional 0.7/0.15/0.15 of 15cm
+\node[part, fill=beamerlight, minimum width=8.4cm, anchor=west] (train) at (0,0)
+  {train\\{\tiny 70\%}};
+\node[part, fill=white, minimum width=3.3cm, anchor=west] (val) at ($(train.east)+(0.15,0)$)
+  {validation\\{\tiny 15\%}};
+\node[part, fill=beamermid, text=white, minimum width=3.3cm, anchor=west] (test) at ($(val.east)+(0.15,0)$)
+  {test\\{\tiny 15\%}};
+% purposes
+\node[lab, below=1.2cm of train] {учится модель};
+\node[lab, below=1.2cm of val] {подбор\\гиперпараметров};
+\node[lab, text=beamerdark, below=1.2cm of test] {финальная оценка\\трогаем один раз};
+% arrows
+\draw[arr] (train.south) -- ++(0,-0.9);
+\draw[arr] (val.south) -- ++(0,-0.9);
+\draw[arr] (test.south) -- ++(0,-0.9);
+% seal
+\node[draw=beamerblue, thick, dashed, rounded corners=3pt,
+      inner sep=6pt, fit={(test)($(test.south)+(0,-2.1)$)}, label={[font=\scriptsize\sffamily, text=beamerdark]above:{запечатан до финала}}] {};
+\end{tikzpicture}
+\end{document}

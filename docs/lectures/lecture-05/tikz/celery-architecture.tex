@@ -1,0 +1,39 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{okgreen}{RGB}{70,140,80}
+\begin{document}
+\begin{tikzpicture}[
+  comp/.style={draw=beamerblue, thick, rounded corners=2pt,
+               minimum width=2.8cm, minimum height=1.2cm, align=center,
+               font=\small\sffamily},
+  dark/.style={comp, fill=beamerblue, text=white},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  flow/.style={-{Stealth[length=2.5mm]}, thick, beamermid},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[comp] (api) at (0,0) {FastAPI\\{\tiny submit}};
+\node[dark] (broker) at (4.4,0) {Redis broker};
+\node[comp] (w1) at (9.2,1.6) {worker 1};
+\node[comp] (w2) at (9.2,0) {worker 2};
+\node[comp] (w3) at (9.2,-1.6) {worker 3};
+\node[comp, draw=beamerdark, fill=beamerlight] (db) at (4.4,-3.2)
+  {PostgreSQL\\{\tiny backend + MLRequest}};
+\draw[arr] (api) -- node[lab, above, midway] {задача} (broker);
+\draw[flow] (broker.east) -- ($(w1.west)+(0,0)$);
+\draw[flow] (broker.east) -- (w2.west);
+\draw[flow] (broker.east) -- (w3.west);
+\draw[flow] (w2.south) to[out=-60, in=20]
+  node[lab, below right=2pt] {результат} (db.east);
+\draw[flow, dashed] (api.south) to[out=-70, in=160]
+  node[lab, below left=2pt] {status-опрос} (db.west);
+\node[lab] at (9.2,2.9) {модель в памяти каждого воркера};
+\end{tikzpicture}
+\end{document}

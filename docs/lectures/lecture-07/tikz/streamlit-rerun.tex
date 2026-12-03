@@ -1,0 +1,33 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{badred}{RGB}{190,70,70}
+\definecolor{okgreen}{RGB}{70,140,80}
+\begin{document}
+\begin{tikzpicture}[
+  run/.style={draw=beamerblue, thick, rounded corners=2pt,
+              minimum width=3.3cm, minimum height=1.35cm, align=center,
+              font=\scriptsize\sffamily},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[run, fill=beamerlight] (r1) at (0,0) {запуск 1\\весь скрипт};
+\node[run] (r2) at (4.2,0) {клик кнопки};
+\node[run, fill=beamerlight] (r3) at (8.4,0) {запуск 2\\весь скрипт заново};
+\draw[arr] (r1) -- node[lab, above, midway] {пользователь} (r2);
+\draw[arr] (r2) -- node[lab, above, midway] {вызывает} (r3);
+% lost state
+\node[run, fill=badred!25, draw=badred] (lost) at (8.4,-2.2) {локальные переменные\\обнулены};
+\draw[arr, badred] (r3.south) -- (lost.north);
+% session state
+\node[run, fill=okgreen!25, draw=okgreen] (ss) at (4.2,-2.2) {st.session\_state\\живёт между запусками};
+\draw[arr, okgreen] (r3.south) to[out=-135, in=-45] (ss.east);
+\end{tikzpicture}
+\end{document}

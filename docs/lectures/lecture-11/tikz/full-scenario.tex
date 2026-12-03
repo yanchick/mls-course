@@ -1,0 +1,39 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{okgreen}{RGB}{70,140,80}
+\begin{document}
+\begin{tikzpicture}[
+  st/.style={draw=beamerblue, thick, rounded corners=2pt,
+             minimum width=2.6cm, minimum height=1.0cm, align=center,
+             font=\scriptsize\sffamily},
+  dark/.style={st, fill=beamerblue, text=white},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[st] (reg) at (0,0) {регистрация\\М4};
+\node[st] (login) at (3.4,0) {login\\JWT};
+\node[st] (buy) at (6.8,0) {пополнение\\М6};
+\node[st, dark] (webhook) at (10.2,0) {webhook\\+ баланс};
+\node[st] (submit) at (10.2,-2.2) {submit CSV\\М5};
+\node[st] (queue) at (6.8,-2.2) {очередь\\Celery};
+\node[st] (predict) at (3.4,-2.2) {predict\\М2};
+\node[st, fill=okgreen!40, draw=okgreen] (result) at (0,-2.2) {результат\\в истории};
+\draw[arr] (reg) -- (login);
+\draw[arr] (login) -- (buy);
+\draw[arr] (buy) -- (webhook);
+\draw[arr] (webhook.south) -- node[lab, right=2pt] {кредиты} (submit.north);
+\draw[arr] (submit) -- (queue);
+\draw[arr] (queue) -- (predict);
+\draw[arr] (predict) -- (result);
+\node[lab, text=beamerblue] at (5.0,1.35) {сценарий защиты: один путь, все модули};
+\node[lab] at (5.0,-3.4) {кредиты списаны, журнал сходится, статус done};
+\end{tikzpicture}
+\end{document}

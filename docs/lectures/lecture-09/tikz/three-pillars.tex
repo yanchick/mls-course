@@ -1,0 +1,33 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\begin{document}
+\begin{tikzpicture}[
+  pillar/.style={draw=beamerblue, thick, rounded corners=2pt,
+                 minimum width=4.2cm, minimum height=2.6cm, align=center,
+                 font=\small\sffamily},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[pillar, fill=beamerlight] (logs) at (0,0)
+  {\textbf{Логи}\\[2pt]\tiny события, ошибка\\request\_id};
+\node[pillar] (metrics) at (5.4,0)
+  {\textbf{Метрики}\\[2pt]\tiny счётчики, гисто-\\граммы, gauge};
+\node[pillar, draw=beamermid] (traces) at (10.8,0)
+  {\textbf{Трейсы}\\[2pt]\tiny spans запроса\\через сервисы};
+% questions
+\node[lab] at (0,-1.9) {«что случилось?»};
+\node[lab] at (5.4,-1.9) {«как работает?»};
+\node[lab] at (10.8,-1.9) {«где медленно?»};
+% tools
+\node[lab, text=beamerblue] at (0,1.75) {structlog → stdout};
+\node[lab, text=beamerblue] at (5.4,1.75) {prometheus → /metrics};
+\node[lab, text=beamermid] at (10.8,1.75) {OpenTelemetry (опц.)};
+\end{tikzpicture}
+\end{document}

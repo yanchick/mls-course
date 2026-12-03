@@ -1,0 +1,52 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{okgreen}{RGB}{70,140,80}
+\definecolor{badred}{RGB}{190,70,70}
+\begin{document}
+\begin{tikzpicture}[
+  modapi/.style={draw=beamermid, thick, rounded corners=2pt, fill=beamerlight,
+              minimum width=2.7cm, minimum height=0.55cm, align=center,
+              font=\scriptsize\sffamily},
+  mod/.style={draw=beamerblue, thick, rounded corners=2pt, fill=white,
+              minimum width=2.7cm, minimum height=1.4cm, align=center,
+              font=\small\sffamily},
+  sub/.style={font=\scriptsize\sffamily, text=beamerdark},
+  ok/.style={-{Stealth[length=2.5mm]}, thick, okgreen},
+  bad/.style={-{Stealth[length=2.5mm]}, thick, badred, dashed},
+  lab/.style={font=\scriptsize\sffamily, text=black!55}
+]
+\node[modapi] (authapi) at (0,1.4) {api.py};
+\node[modapi] (billapi) at (4.4,1.4) {api.py};
+\node[modapi] (mlapi) at (8.8,1.4) {api.py};
+\node[modapi] (tasksapi) at (13.2,1.4) {api.py};
+\node[mod] (auth) at (0,0) {auth};
+\node[sub] at (0,-0.35) {user, JWT};
+\node[mod] (bill) at (4.4,0) {billing};
+\node[sub] at (4.4,-0.35) {кредиты, платежи};
+\node[mod] (ml) at (8.8,0) {ml};
+\node[sub] at (8.8,-0.35) {predictor, метрики};
+\node[mod] (tasks) at (13.2,0) {tasks};
+\node[sub] at (13.2,-0.35) {Celery, retry};
+\node[draw=beamerdark, fill=beamerlight, thick, rounded corners=2pt,
+      minimum width=6cm, minimum height=0.8cm, align=center,
+      font=\small\sffamily] (main) at (6.6,3.6) {app/main.py — entrypoint};
+\draw[ok] (main.south) -- (authapi.north);
+\draw[ok] (main.south) -- (billapi.north);
+\draw[ok] (main.south) -- (mlapi.north);
+\draw[ok] (main.south) -- (tasksapi.north);
+\draw[ok] (ml.south) to[out=-50, in=-130]
+  node[lab, below=2pt] {можно: через api.py} ($(billapi.east)+(0.15,-0.2)$);
+\draw[bad] (auth.east) to[out=-35, in=-145]
+  node[lab, below=2pt, text=badred] {нельзя: чужие внутренности} ($(ml.west)+(0.15,-0.3)$);
+\node[lab, anchor=west] at (-2.4,-2.2) {\tikz{\draw[ok] (0,0) -- (0.7,0);} публичный контракт};
+\node[lab, anchor=west] at (-2.4,-2.7) {\tikz{\draw[bad] (0,0) -- (0.7,0);} нарушение границы};
+\end{tikzpicture}
+\end{document}

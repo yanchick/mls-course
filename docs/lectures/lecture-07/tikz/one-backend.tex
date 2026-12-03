@@ -1,0 +1,44 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\begin{document}
+\begin{tikzpicture}[
+  client/.style={draw=beamerblue, fill=beamerlight, thick, rounded corners=2pt,
+                 minimum width=3.0cm, minimum height=1.0cm, align=center,
+                 font=\small\sffamily},
+  core/.style={draw=beamerdark, fill=beamerblue, text=white, thick,
+               rounded corners=2pt,
+               minimum width=3.4cm, minimum height=1.3cm, align=center,
+               font=\small\sffamily},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+% clients left
+\node[client] (ui) at (0,2.4) {Streamlit\\{\tiny\ человек в браузере}};
+\node[client] (bot) at (0,0) {Telegram-бот\\{\tiny\ человек в мессенджере}};
+\node[client] (ext) at (0,-2.4) {Внешний скрипт\\{\tiny\ разработчик}};
+% core right
+\node[core] (api) at (7.0,0) {FastAPI API\\{\tiny\ логика, auth, лимиты}};
+% backend group
+\node[draw=beamermid, dashed, thick, rounded corners=3pt,
+      fit={(api)}, inner sep=12pt] {};
+% services behind api
+\node[client, draw=beamermid] (db) at (11.8,1.4) {PostgreSQL};
+\node[client, draw=beamermid] (q) at (11.8,0) {Celery};
+\node[client, draw=beamermid] (bl) at (11.8,-1.4) {биллинг};
+\draw[arr] (ui.east) -- node[lab, above, midway] {HTTP} ($(api.west)+(0.15,1.05)$);
+\draw[arr] (bot.east) -- (api.west);
+\draw[arr] (ext.east) -- node[lab, below, midway] {HTTP + ключ} ($(api.west)+(0.15,-1.05)$);
+\draw[arr, dashed] (api.east) -- (db.west);
+\draw[arr, dashed] (api.east) -- (q.west);
+\draw[arr, dashed] (api.east) -- (bl.west);
+\node[lab, text=beamerblue] at (3.5,1.9) {один REST-контракт};
+\end{tikzpicture}
+\end{document}

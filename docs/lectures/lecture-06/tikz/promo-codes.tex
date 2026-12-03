@@ -1,0 +1,33 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{okgreen}{RGB}{70,140,80}
+\begin{document}
+\begin{tikzpicture}[
+  st/.style={draw=beamerblue, thick, rounded corners=2pt,
+               minimum width=2.9cm, minimum height=1.0cm, align=center,
+               font=\scriptsize\sffamily},
+  dark/.style={st, fill=beamerblue, text=white},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[st, fill=beamerlight] (cart) at (0,0) {корзина\\пакет 1000 кр};
+\node[st] (promo) at (3.8,0) {промокод\\валидация};
+\node[st, fill=okgreen!40, draw=okgreen] (ok) at (3.8,-2.1) {скидка 20\%\\400 → 320 руб};
+\node[dark] (pay) at (7.6,0) {создание платежа\\на 320 руб};
+\node[st] (use) at (11.4,0) {used\_count += 1\\атомарно};
+\draw[arr] (cart) -- (promo);
+\draw[arr] (promo) -- (pay);
+\draw[arr] (pay) -- (use);
+\draw[arr] (promo) -- (ok);
+\draw[arr, dashed] (ok.west) to[out=180, in=180] (cart.west);
+\node[lab] at (7.6,-2.1) {истёк / израсходован →\\отказ до платежа, без денег};
+\end{tikzpicture}
+\end{document}

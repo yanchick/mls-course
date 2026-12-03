@@ -1,0 +1,29 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+% pyramid: unit (base), integration (middle), e2e (top)
+\fill[beamerlight] (0,0) -- (12,0) -- (6,4.6) -- cycle;         % outer
+\fill[beamermid!60] (2.4,0) -- (9.6,0) -- (6,2.7) -- cycle;     % middle
+\fill[beamerblue] (4.2,0.15) -- (7.8,0.15) -- (6,1.35) -- cycle; % top
+% labels
+\node[lab] at (6,0.45) {end-to-end};
+\node[lab, text=white] at (6,-0.05) {};
+\node[lab] at (6,0.9) {интеграционные};
+\node[lab, text=beamerdark] at (6,2.0) {юнит-тесты};
+% counts
+\node[lab] at (2.2,1.2) {много,\\миллисекунды};
+\node[lab] at (10.4,0.8) {мало,\\секунды};
+\node[lab] at (10.4,2.6) {1 сценарий\\полного цикла};
+\end{tikzpicture}
+\end{document}

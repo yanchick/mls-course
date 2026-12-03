@@ -1,0 +1,34 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\begin{document}
+\begin{tikzpicture}[
+  seg/.style={draw=beamerblue, thick, rounded corners=2pt,
+              minimum width=2.6cm, minimum height=1.0cm, align=center,
+              font=\scriptsize\sffamily},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[seg, fill=beamerlight] (pres) at (0,0) {презентация\\10 мин};
+\node[seg, fill=beamerblue, text=white] (demo) at (3.6,0) {демо\\5 мин};
+\node[seg] (qa) at (7.2,0) {вопросы\\5–10 мин};
+\node[seg, fill=beamermid!50, text=white] (task) at (10.8,0) {задача вручную\\15 мин};
+\draw[arr] (pres) -- (demo);
+\draw[arr] (demo) -- (qa);
+\draw[arr] (qa) -- (task);
+% minutes ruler
+\node[lab] at (0,-1.1) {0 мин};
+\node[lab] at (3.6,-1.1) {10};
+\node[lab] at (7.2,-1.1) {15};
+\node[lab] at (10.8,-1.1) {25};
+\node[lab] at (13.2,-1.1) {40};
+\node[lab] at (6.0,1.4) {слайды — рамка, демо — сердце, код — доказательство};
+\end{tikzpicture}
+\end{document}

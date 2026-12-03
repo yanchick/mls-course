@@ -1,0 +1,54 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{badred}{RGB}{190,70,70}
+\begin{document}
+\begin{tikzpicture}[
+  row/.style={draw=beamerblue, thick, minimum width=3.2cm,
+              minimum height=0.42cm, align=center,
+              font=\tiny\sffamily, fill=white},
+  idx/.style={draw=beamermid, thick, rounded corners=2pt,
+              fill=beamerlight, minimum width=2.1cm, minimum height=0.42cm,
+              align=center, font=\tiny\sffamily},
+  arr/.style={-{Stealth[length=2mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+% left: full scan
+\node[lab] at (1.6, 4.9) {без индекса: полный скан};
+\foreach \i/\t in {0/(u=7), 1/(u=12), 2/(u=3), 3/(u=42), 4/(u=19), 5/(u=7),
+                   6/(u=42), 7/(u=2), 8/(u=42), 9/(u=11), 10/(u=42), 11/(u=5)}{
+  \node[row] at (1.6, 4.3-\i*0.5) {строка \i\ \t};
+}
+\node[lab, text=badred] at (1.6,-1.5) {};
+% right: btree
+\node[lab] at (8.2, 4.9) {с индексом: спуск по дереву};
+% root
+\node[idx] (root) at (8.2, 4.2) {[3..19..42]};
+% children
+\node[idx] (n1) at (6.4, 3.3) {[7, 7]};
+\node[idx] (n2) at (10.0, 3.3) {[42, 42, 42]};
+% leaves pointing at rows
+\node[idx] (l1) at (6.4, 2.4) {строки 0, 5};
+\node[idx] (l2) at (10.0, 2.4) {строки 3, 6, 8, 10};
+% scan marker
+\draw[arr] (root.south west) -- ($(n1.north)+(0,0.05)$);
+\draw[arr] (root.south east) -- ($(n2.north)+(0,0.05)$);
+\draw[arr] (n1) -- (l1);
+\draw[arr] (n2) -- (l2);
+% highlight matched rows
+\foreach \i in {0,5,3,6,8,10}{
+  \fill[beamermid!40] (0, 4.3-\i*0.5-0.21) rectangle (3.2, 4.3-\i*0.5+0.21);
+}
+% notes
+\node[lab, text width=3.4cm] at (1.6,-1.35) {читает все 12 строк};
+\node[lab, text width=3.4cm] at (8.2,-0.9) {3 узла вместо всех строк:
+  O(log N)};
+\end{tikzpicture}
+\end{document}

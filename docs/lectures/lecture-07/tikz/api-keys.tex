@@ -1,0 +1,39 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{okgreen}{RGB}{70,140,80}
+\definecolor{badred}{RGB}{190,70,70}
+\begin{document}
+\begin{tikzpicture}[
+  st/.style={draw=beamerblue, thick, rounded corners=2pt,
+               minimum width=3.0cm, minimum height=1.0cm, align=center,
+               font=\scriptsize\sffamily},
+  dark/.style={st, fill=beamerblue, text=white},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[st] (req) at (0,0) {POST api-keys\\{name: «скрипт»}};
+\node[dark] (gen) at (4.2,0) {генерация\\sk\_ + secrets};
+\node[st] (hash) at (8.4,0) {sha256(key)\\в БД};
+\node[st, fill=okgreen!40, draw=okgreen] (show) at (12.4,0) {показать key, один раз};
+\draw[arr] (req) -- (gen);
+\draw[arr] (gen) -- (hash);
+\draw[arr] (hash) -- (show);
+% later usage
+\node[st] (use) at (8.4,-2.2) {X-Api-Key: sk\_...};
+\node[st] (lookup) at (4.2,-2.2) {sha256 → поиск в БД};
+\draw[arr] (use.west) -- (lookup.east);
+\draw[arr] (hash.south) to[out=-90, in=90] node[lab, right=2pt] {позже} (lookup.north);
+% revoke
+\node[st, fill=badred!30, draw=badred] (rev) at (0,-2.2) {отзыв\\revoked=true};
+\draw[arr] (rev.east) -- (lookup.west);
+\node[lab, text=badred!70!black] at (0,-3.4) {мгновенно, как refresh в М4};
+\end{tikzpicture}
+\end{document}

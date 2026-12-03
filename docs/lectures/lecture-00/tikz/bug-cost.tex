@@ -1,0 +1,31 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermidblue}{RGB}{127,166,220}
+\begin{document}
+\begin{tikzpicture}[
+  bar/.style={draw=beamerblue, thick, rounded corners=1pt},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center},
+  val/.style={font=\bfseries\sffamily\small, text=beamerdark},
+  axis/.style={font=\tiny\sffamily, text=black!60}
+]
+\draw[->, thick, black!50] (-0.5,0) -- (13,0);
+\draw[->, thick, black!50] (0,-0.3) -- (0,4.6) node[axis, left=2mm] {цена исправления};
+\fill[beamerlight, draw=beamerblue, thick, rounded corners=1pt] (1.2,0) rectangle (2.8,0.9);
+\fill[beamermidblue, draw=beamerblue, thick, rounded corners=1pt] (4.9,0) rectangle (6.5,2.1);
+\fill[beamerblue, draw=beamerblue, thick, rounded corners=1pt] (8.6,0) rectangle (10.2,3.9);
+\node[val] at (2.0,1.2) {$\times 1$};
+\node[val] at (5.7,2.4) {$\times 10$};
+\node[val] at (9.4,4.2) {$\times 100$};
+\node[lab] at (2.0,-0.5) {в спеке\\правим текст};
+\node[lab] at (5.7,-0.5) {в коде\\правим + тесты};
+\node[lab] at (9.4,-0.5) {в проде\\пользователи\\уже пострадали};
+\node[axis] at (6.2,-1.7) {чем позже найдена ошибка, тем дороже она стоит};
+\end{tikzpicture}
+\end{document}

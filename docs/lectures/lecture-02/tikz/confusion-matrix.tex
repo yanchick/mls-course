@@ -1,0 +1,46 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{goodgreen}{RGB}{90,160,100}
+\definecolor{badred}{RGB}{205,110,110}
+\begin{document}
+\begin{tikzpicture}[
+  cell/.style={minimum width=3.0cm, minimum height=1.15cm, align=center,
+               font=\small\sffamily, draw=beamerdark},
+  hdr/.style={font=\small\sffamily, text=beamerdark},
+  cnt/.style={font=\scriptsize\sffamily, text=black!60}
+]
+\node[hdr] at (3.6, 3.9) {\textbf{предсказано}};
+\node[hdr] at (-2.4, 1.3) {\rotatebox{90}{\textbf{истина}}};
+\node[hdr] at (1.8, 3.4) {негатив};
+\node[hdr] at (4.9, 3.4) {нейтр.};
+\node[hdr] at (8.0, 3.4) {позитив};
+\node[hdr] at (-1.9, 2.3) {негатив};
+\node[hdr] at (-1.9, 1.0) {нейтр.};
+\node[hdr] at (-1.9, -0.3) {позитив};
+% cells row 1
+\node[cell, fill=goodgreen!60] (c11) at (1.8,2.3) {0.84};
+\node[cell, fill=badred!35] (c12) at (4.9,2.3) {0.05};
+\node[cell, fill=badred!35] (c13) at (8.0,2.3) {0.11};
+% row 2
+\node[cell, fill=badred!35] (c21) at (1.8,1.0) {0.10};
+\node[cell, fill=goodgreen!60] (c22) at (4.9,1.0) {0.66};
+\node[cell, fill=badred!35] (c23) at (8.0,1.0) {0.24};
+% row 3
+\node[cell, fill=badred!35] (c31) at (1.8,-0.3) {0.03};
+\node[cell, fill=badred!35] (c32) at (4.9,-0.3) {0.04};
+\node[cell, fill=goodgreen!60] (c33) at (8.0,-0.3) {0.93};
+% annotations
+\node[hdr, text=goodgreen!70!black, font=\scriptsize\sffamily] at (10.6,2.3) {верно\\(диагональ)};
+\node[hdr, text=badred!70!black, font=\scriptsize\sffamily] at (10.6,1.0) {ошибка};
+\node[cnt] at (4.9,-1.6) {зелёный — правильный ответ · красный — «перепутали с ...»};
+\node[cnt] at (4.9,-2.15) {нейтральный класс путается в обе стороны — он и будет провалом f1\_macro};
+\end{tikzpicture}
+\end{document}

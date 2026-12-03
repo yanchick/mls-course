@@ -1,0 +1,49 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{okgreen}{RGB}{70,140,80}
+\definecolor{badred}{RGB}{190,70,70}
+\begin{document}
+\begin{tikzpicture}[
+  stage/.style={draw=beamerblue, thick, rounded corners=2pt,
+                minimum width=2.5cm, minimum height=1.05cm, align=center,
+                font=\small\sffamily},
+  dark/.style={stage, fill=beamerblue, text=white},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  ret/.style={-{Stealth[length=2.5mm]}, thick, beamermid, dashed},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center},
+  ttl/.style={font=\tiny\sffamily, text=black!60}
+]
+\node[dark] (login) at (0,0) {login};
+\node[stage] (a1) at (3.6,0) {access\#1};
+\node[stage] (r1) at (3.6,2.1) {refresh\#1};
+\node[ttl] at (3.6,-0.95) {15 мин};
+\node[ttl] at (3.6,3.05) {7 дней};
+\draw[arr] (login) -- (a1);
+\draw[arr] (login) -- (r1);
+% expiry
+\node[lab, text=badred] at (7.4,0) {};
+% use access
+\node[stage, fill=beamerlight] (use) at (7.4,0) {запросы с access};
+\draw[arr] (a1) -- (use);
+% expired -> refresh
+\node[stage, fill=white] (ref) at (11.2,1.05) {refresh-эндпоинт};
+\draw[arr] (use.east) to[out=30, in=-30]
+  node[lab, above right=1pt, text=beamerdark] {401\\(истёк)} (ref.south);
+\draw[arr] (r1.east) to[out=10, in=170] node[lab, above, midway] {токен} (ref.west);
+% new pair
+\node[stage] (a2) at (7.4,3.6) {access\#2};
+\node[stage] (r2) at (11.2,3.6) {refresh\#2};
+\draw[arr] (ref.north) -- (r2.south);
+\draw[arr] (ref.north) to[out=140, in=-20] (a2.east);
+% revoke
+\draw[ret] (r1.south) -- node[lab, left=2pt, text=okgreen!60!black] {v1\\revoked} (ref.north west);
+\end{tikzpicture}
+\end{document}

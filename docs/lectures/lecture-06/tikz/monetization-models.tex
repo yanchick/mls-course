@@ -1,0 +1,33 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{okgreen}{RGB}{70,140,80}
+\begin{document}
+\begin{tikzpicture}[
+  card/.style={draw=beamerblue, thick, rounded corners=2pt,
+               minimum width=4.6cm, minimum height=1.0cm, align=center,
+               font=\small\sffamily},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[card, fill=beamerlight] (free) at (0,0) {Freemium\\{\tiny\ try бесплатно}};
+\node[card] (credit) at (5.4,0) {Кредиты\\{\tiny\ pay-per-use}};
+\node[card] (sub) at (10.8,0) {Подписка\\{\tiny\ recurring}};
+\draw[-{Stealth[length=2.5mm]}, thick, beamermid] (free) -- (credit)
+  node[lab, above, midway] {конверсия};
+\draw[-{Stealth[length=2.5mm]}, thick, beamermid] (credit) -- (sub)
+  node[lab, above, midway] {стабильность};
+\draw[-{Stealth[length=2.5mm]}, thick, beamermid, dashed] (sub) to[out=-110, in=-70]
+  node[lab, below, midway] {превышение лимита} (free.south east);
+% annotations
+\node[lab] at (0,-1.6) {маркетинг,\\но несёт расходы};
+\node[lab] at (5.4,-1.6) {ядро курса:\\кредит за отзыв};
+\node[lab] at (10.8,-1.6) {MRR\\предсказуемость};
+\end{tikzpicture}
+\end{document}

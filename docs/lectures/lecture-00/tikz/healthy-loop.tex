@@ -1,0 +1,35 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\begin{document}
+\begin{tikzpicture}[
+  el/.style={draw=beamerblue, fill=beamerlight, thick, rounded corners=3pt,
+             text=beamerdark, font=\sffamily, minimum width=44mm,
+             minimum height=9mm, align=center},
+  start/.style={draw=beamerblue, fill=beamerblue, thick, rounded corners=3pt,
+             text=white, font=\bfseries\sffamily, minimum width=44mm,
+             minimum height=9mm, align=center},
+  art/.style={font=\tiny\sffamily, text=black!70, align=center},
+  arr/.style={-{Stealth[length=3mm]}, very thick, beamerblue},
+  back/.style={-{Stealth[length=3mm]}, very thick, beamerdark, dashed}
+]
+\node[start] (spec) at (0,0) {Спека};
+\node[el] (prompt) at (7,2.4) {Промпт агенту по спеке};
+\node[el] (gen) at (14,0) {Код + тесты от агента};
+\node[el] (rev) at (7,-2.4) {Ревью студента};
+\node[el] (test) at (0,-4.6) {Тесты запущены};
+\node[start] (done) at (7,-7.0) {Сдача: спека + код + отчёт};
+\draw[arr] (spec.east) -- (prompt.west);
+\draw[arr] (prompt.east) -- (gen.north);
+\draw[arr] (gen.south) -- (rev.east);
+\draw[arr] (rev.west) -- (test.east);
+\draw[arr] (test.south) |- (done.west);
+\draw[back] (rev.south) to[out=-25, in=25] node[art, below=1mm] {расхождение: правим спеку или код} (gen.south);
+\end{tikzpicture}
+\end{document}

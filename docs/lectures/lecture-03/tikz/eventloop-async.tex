@@ -1,0 +1,46 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{okgreen}{RGB}{70,140,80}
+\begin{document}
+\begin{tikzpicture}[
+  req/.style={draw=beamerblue, fill=beamerlight, thick, rounded corners=2pt,
+              minimum width=1.9cm, minimum height=0.75cm, align=center,
+              font=\scriptsize\sffamily},
+  seg/.style={font=\scriptsize\sffamily, align=center, inner sep=1pt},
+  arr/.style={-{Stealth[length=2mm]}, thick, black!60},
+  lane/.style={-{Stealth[length=2mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=black!55}
+]
+\node[lab] at (-2.2, 0.3) {event loop};
+\draw[arr] (-2.0,0) -- (13.8,0);
+% interleaved slices: A,B,C all served
+\foreach \x/\c/\t in {0/A/1.6, 1.9/B/1.6, 3.8/C/1.6}{
+  \draw[lane, fill=beamerlight] (\x,0.35) rectangle ++(\t,0.75);
+}
+\node[seg, text=beamerdark] at (0.8,0.72) {A};
+\node[seg, text=beamerdark] at (2.7,0.72) {B};
+\node[seg, text=beamerdark] at (4.6,0.72) {C};
+% second interleaving
+\foreach \x/\c/\t in {5.7/A/1.6, 7.6/B/1.6, 9.5/C/1.6}{
+  \draw[lane, fill=beamerlight] (\x,0.35) rectangle ++(\t,0.75);
+}
+\node[seg, text=beamerdark] at (6.5,0.72) {A};
+\node[seg, text=beamerdark] at (8.4,0.72) {B};
+\node[seg, text=beamerdark] at (10.4,0.72) {C};
+% async db label
+\draw[okgreen, thick] (2.0,1.4) -- (2.0,1.65);
+\node[seg, text=okgreen!60!black] at (5.7,1.75) {await db.execute(): ожидание не блокирует цикл —
+  пока A ждёт, обслуживаются B и C};
+% annotation
+\node[lab, text width=14cm, align=center] at (5.6,-1.0)
+  {20 параллельных пользователей через asyncpg: ~40 мс на пользователя};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,42 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\begin{document}
+\begin{tikzpicture}[
+  stage/.style={draw=beamerblue, fill=beamerlight, thick, rounded corners=2pt,
+                minimum width=2.9cm, minimum height=1.15cm, align=center,
+                font=\small\sffamily},
+  output/.style={draw=beamermid, fill=white, thick, rounded corners=2pt,
+              minimum width=2.4cm, minimum height=0.9cm, align=center,
+              font=\scriptsize\sffamily, text=beamerblue},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  ret/.style={-{Stealth[length=2.5mm]}, thick, beamermid, dashed},
+  lab/.style={font=\scriptsize\sffamily, text=black!55, align=center}
+]
+\node[stage] (data) {Данные\\сбор, очистка};
+\node[stage, right=1.0cm of data] (train) {Обучение\\train, версии};
+\node[stage, right=1.0cm of train] (eval) {Оценка\\accuracy, latency};
+\node[stage, right=1.0cm of eval] (reg) {Реестр\\v1, v2, v3};
+\node[stage, right=1.0cm of reg] (dep) {Serving\\API + worker};
+\node[stage, right=1.0cm of dep] (mon) {Мониторинг\\дрейф, ошибки};
+\draw[arr] (data) -- (train);
+\draw[arr] (train) -- (eval);
+\draw[arr] (eval) -- (reg);
+\draw[arr] (reg) -- (dep);
+\draw[arr] (dep) -- (mon);
+\draw[ret] (mon.north) to[out=100, in=60]
+  node[lab, above=4pt] {переобучение\\(retrain)} (train.north);
+\draw[ret] (mon.south) to[out=-100, in=-60]
+  node[lab, below=4pt] {новые данные} (data.south);
+\node[output, below=1.1cm of eval] (dev) {dev-метрики\\Jupyter};
+\node[output, below=1.1cm of dep] (prod) {прод-метрики\\p95, деньги};
+\draw[ret] (eval.south) -- node[lab, right=1pt] {$\ne$} (dev.north);
+\draw[ret] (prod.north) -- node[lab, right=1pt] {сравнение} (dep.south);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,33 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={font=\scriptsize\sffamily, text=white, align=center}
+]
+% bar segments: 50/30/20 of 15cm
+\fill[beamerblue] (0,0) rectangle (7.5,2.2);
+\fill[beamermid] (7.5,0) rectangle (12.0,2.2);
+\fill[beamerdark] (12.0,0) rectangle (15.0,2.2);
+\node[lab] at (3.75,1.5) {\textbf{50\%}};
+\node[lab] at (3.75,0.7) {работающий сервис};
+\node[lab] at (9.75,1.5) {\textbf{30\%}};
+\node[lab] at (9.75,0.7) {код, тесты, спеки};
+\node[lab] at (13.5,1.5) {\textbf{20\%}};
+\node[lab] at (13.5,0.7) {презентация};
+% annotations
+\node[font=\scriptsize\sffamily, text=beamerdark, align=center] at (3.75,-0.8)
+  {деплой одной командой\\полный сценарий, e2e};
+\node[font=\scriptsize\sffamily, text=beamerdark, align=center] at (9.75,-0.8)
+  {покрытие > 70\%\\спеки, CI-бейдж};
+\node[font=\scriptsize\sffamily, text=beamerdark, align=center] at (13.5,-0.8)
+  {демо, walkthrough\\объяснение кода};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,31 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\begin{document}
+\begin{tikzpicture}[
+  head/.style={draw=beamerblue, fill=beamerblue, thick, rounded corners=3pt,
+             text=white, font=\bfseries\sffamily, minimum width=58mm,
+             minimum height=8mm, align=center},
+  cell/.style={draw=beamerblue, fill=beamerlight, thick, rounded corners=2pt,
+             text=beamerdark, font=\scriptsize\sffamily, minimum width=58mm,
+             minimum height=12mm, align=center},
+  match/.style={-{Stealth[length=3mm]}, very thick, beamerblue, dashed}
+]
+\node[head] (l1) {Профиль клиента};
+\node[head, right=14mm of l1] (r1) {Карта ценности};
+\node[cell, below=4mm of l1] (l2) {Задачи клиента\\ \textit{что он пытается сделать}};
+\node[cell, below=4mm of r1] (r2) {Продукты и сервисы\\ \textit{что мы предлагаем}};
+\node[cell, below=4mm of l2] (l3) {Боли\\ \textit{что мешает, дорого, страшно}};
+\node[cell, below=4mm of r2] (r3) {Обезболивающие\\ \textit{как снимаем боль}};
+\node[cell, below=4mm of l3] (l4) {Выгоды\\ \textit{чего клиент ждёт сверх ожидаемого}};
+\node[cell, below=4mm of r3] (r4) {Усилители выгод\\ \textit{как даём больше, чем ждут}};
+\draw[match] (l3) -- (r3);
+\draw[match] (l4) -- (r4);
+\end{tikzpicture}
+\end{document}

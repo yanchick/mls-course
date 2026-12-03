@@ -1,0 +1,37 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\begin{document}
+\begin{tikzpicture}[
+  svc/.style={draw=beamerblue, thick, rounded corners=2pt,
+              minimum width=2.5cm, minimum height=0.9cm, align=center,
+              font=\scriptsize\sffamily},
+  dark/.style={svc, fill=beamerblue, text=white},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[svc] (user) at (0,0) {пользователь};
+\node[dark] (caddy) at (4.0,0) {Caddy :443\\TLS};
+\node[svc] (api) at (8.2,1.6) {api :8000};
+\node[svc] (worker) at (8.2,0) {worker ×2};
+\node[svc] (pg) at (11.8,1.6) {postgres};
+\node[svc] (redis) at (11.8,0) {redis};
+\begin{scope}[on background layer]
+\node[draw=beamermid, dashed, thick, rounded corners=4pt,
+      fit={(api)(worker)(pg)(redis)}, inner sep=10pt] {};
+\end{scope}
+\node[lab, text=beamerblue] at (9.7,-1.9) {сеть compose: наружу ничего не торчит};
+\draw[arr] (user) -- node[lab, above, midway] {https} (caddy);
+\draw[arr] (caddy.east) -- (api.west);
+\draw[arr] (caddy.east) -- node[lab, below right=1pt] {dashboard, API} (worker.west);
+\draw[arr] (worker.east) -- (redis.west);
+\draw[arr] (api.east) -- (pg.west);
+\end{tikzpicture}
+\end{document}

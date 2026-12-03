@@ -1,0 +1,53 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\begin{document}
+\begin{tikzpicture}[
+  comp/.style={draw=beamerblue, thick, rounded corners=2pt,
+               minimum width=2.7cm, minimum height=1.0cm, align=center,
+               font=\small\sffamily},
+  light/.style={comp, fill=beamerlight},
+  dark/.style={comp, fill=beamerblue, text=white, font=\small\sffamily\bfseries},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  flow/.style={-{Stealth[length=2.5mm]}, thick, beamermid},
+  zone/.style={draw=beamermid, dashed, thick, rounded corners=3pt},
+  lab/.style={font=\scriptsize\sffamily, text=black!55}
+]
+% core (sync zone)
+\node[comp] (db) at (0,0) {PostgreSQL\\{\tiny\ транзакции}};
+\node[comp] (api) at (4.2,0) {FastAPI\\{\tiny\ auth, биллинг}};
+\node[comp] (ui) at (8.4,0) {Streamlit\\{\tiny\ дашборд}};
+% async contour
+\node[dark] (q) at (4.2,-2.6) {Redis\\{\tiny\ очередь}};
+\node[comp] (w) at (8.4,-2.6) {Celery worker\\{\tiny\ инференс}};
+\node[comp] (model) at (12.4,-2.6) {Модель\\{\tiny\ v1, v2, v3}};
+% sync arrows
+\draw[arr] (ui) -- (api) node[lab, above, midway] {HTTP};
+\draw[arr] (api) -- (db) node[lab, above, midway] {SQL};
+% async arrows
+\draw[flow] (api.south) -- node[lab, left=2pt] {submit} (q.north);
+\draw[flow] (q) -- (w) node[lab, above, midway] {задача};
+\draw[flow] (w) -- (model) node[lab, above, midway] {predict};
+\draw[flow] (w.south) to[out=-110, in=-70]
+  node[lab, below=2pt] {результат} ($(db.south)+(0,-0.6)$) -| ($(db.south)$);
+% status polling
+\draw[flow, dashed] (w.east) to[out=20, in=20]
+  node[lab, right=4pt] {статус\\/ml/status} (api.east);
+% zones
+\begin{scope}[on background layer]
+\node[zone, fit={(db)(api)(ui)(q)(w)(model)}, inner sep=10pt] {};
+\end{scope}
+% zone labels
+\node[lab, text=beamerblue, font=\small\sffamily\bfseries] at (-1.1,2.1)
+  {синхронное ядро};
+\node[lab, text=beamermid, font=\small\sffamily\bfseries] at (9.3,-4.4)
+  {асинхронный ML-контур};
+\end{tikzpicture}
+\end{document}

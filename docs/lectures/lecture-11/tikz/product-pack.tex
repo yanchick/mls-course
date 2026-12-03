@@ -1,0 +1,32 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{okgreen}{RGB}{70,140,80}
+\begin{document}
+\begin{tikzpicture}[
+  part/.style={draw=beamerblue, thick, rounded corners=2pt,
+               minimum width=3.3cm, minimum height=1.15cm, align=center,
+               font=\scriptsize\sffamily},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, beamerblue},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center}
+]
+\node[part, fill=beamerlight] (pos) at (0,0) {позиционирование\\формула};
+\node[part] (vit) at (4.4,0) {витрина\\логин + README};
+\node[part] (price) at (8.8,0) {pricing\\таблица};
+\node[part, fill=okgreen!40, draw=okgreen] (road) at (13.2,0) {роадмап\\v1.1–v1.3};
+\draw[arr] (pos) -- (vit);
+\draw[arr] (vit) -- (price);
+\draw[arr] (price) -- (road);
+% below: PRD origin
+\node[part, draw=beamermid, dashed] (prd) at (4.4,-2.2) {PRD-лайт\\(М0)};
+\draw[arr, beamermid, dashed] (prd.north) -- (vit.south);
+\node[lab, text=beamermid] at (4.4,-3.3) {всё выросло из первой спеки};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,35 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\definecolor{beamerblue}{RGB}{27,80,160}
+\definecolor{beamerdark}{RGB}{18,58,117}
+\definecolor{beamerlight}{RGB}{220,232,248}
+\definecolor{beamermid}{RGB}{123,158,205}
+\definecolor{badred}{RGB}{190,70,70}
+\begin{document}
+\begin{tikzpicture}[
+  part/.style={draw=beamerblue, thick, rounded corners=2pt,
+               minimum width=4.6cm, minimum height=1.5cm, align=center,
+               font=\small\sffamily},
+  lab/.style={font=\scriptsize\sffamily, text=beamerdark, align=center},
+  dot/.style={font=\Large\sffamily\bfseries, text=beamerblue}
+]
+\node[part, fill=beamerlight] (h) at (0,0)
+  {HEADER\\{\tiny\{alg: HS256, typ: JWT\}}};
+\node[dot] at (2.75,0) {.};
+\node[part, fill=white] (p) at (5.6,0)
+  {PAYLOAD\\{\tiny\{sub: 42, exp:..., role: pro\}}};
+\node[dot] at (8.35,0) {.};
+\node[part, fill=beamermid!40] (s) at (11.2,0)
+  {SIGNATURE\\{\tiny HMAC(secret, h.p)}};
+% annotations
+\node[lab] at (0, 1.35) {открыто —\\алгоритм};
+\node[lab] at (5.6, 1.35) {открыто —\\данные (claims)};
+\node[lab, text=beamerblue] at (11.2, 1.35) {доказательство\\целостности};
+\node[lab, text=badred] at (5.6, -1.35) {менять payload без пересчёта подписи = 401};
+\node[lab] at (11.2, -1.35) {секрет знает только сервер};
+\end{tikzpicture}
+\end{document}

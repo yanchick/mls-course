@@ -1,0 +1,132 @@
+site_name: Практикум по разработке ML-сервисов
+site_description: Лекции, практики и книга «От идеи до деплоя» — FastAPI, PostgreSQL, Celery, Docker
+site_url: https://yanchick.github.io/ml-services/
+repo_url: https://github.com/yanchick/ml-services
+repo_name: yanchick/ml-services
+edit_uri: edit/main/docs/
+copyright: >-
+  Код — MIT, тексты — CC BY-NC-SA 4.0 · ИТМО, 2026
+
+theme:
+  name: material
+  language: ru
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Тёмная тема
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Светлая тема
+  features:
+    - navigation.tabs
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+plugins:
+  - search:
+      lang: ru
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - toc:
+      permalink: true
+      toc_depth: 3
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+not_in_nav: /404.md
+
+nav:
+  - Главная: index.md
+  - Лекции:
+      - Обзор: lectures/index.md
+      - 00. Идея продукта, SDD и AI-агенты: lectures/lecture-00/index.md
+      - 01. Введение и архитектура ML-сервисов: lectures/lecture-01/index.md
+      - 02. Разработка и версионирование ML-модели: lectures/lecture-02/index.md
+      - 03. Реляционные БД и SQLAlchemy async: lectures/lecture-03/index.md
+      - 04. Пользователи и JWT-аутентификация: lectures/lecture-04/index.md
+      - 05. Celery и обработка ML-задач: lectures/lecture-05/index.md
+      - 06. Биллинг и подписки: lectures/lecture-06/index.md
+      - 07. Интерфейсы и внешний API: lectures/lecture-07/index.md
+      - 08. Docker и тестирование: lectures/lecture-08/index.md
+      - 09. Observability и безопасность: lectures/lecture-09/index.md
+      - 10. Продакшен-деплой и масштабирование: lectures/lecture-10/index.md
+      - 11. Интеграция и защита финального проекта: lectures/lecture-11/index.md
+  - Практики:
+      - Обзор: practices/index.md
+      - П0. Идея и PRD: practices/practice-00.md
+      - П1. Архитектура и skeleton: practices/practice-01.md
+      - П2. Модель и Predictor: practices/practice-02.md
+      - П3. База данных и миграции: practices/practice-03.md
+      - П4. Аутентификация: practices/practice-04.md
+      - П5. Очередь Celery: practices/practice-05.md
+      - П6. Биллинг: practices/practice-06.md
+      - П7. Интерфейсы и API: practices/practice-07.md
+      - П8. Docker и тесты: practices/practice-08.md
+      - П9. Мониторинг: practices/practice-09.md
+      - П10. Деплой: practices/practice-10.md
+      - Недели 12–13 — Интеграция: practices/weeks-12-13-integration.md
+      - Неделя 14 — Защита: practices/week-14-defense.md
+      - Лист приёмки: practices/acceptance-checklist.md
+      - Шаблоны:
+          - PRD: practices/templates/prd.md
+          - Спека: practices/templates/spec.md
+  - Проект:
+      - Бриф: project/brief.md
+      - ТЗ: project/tz.md
+  - Книга «От идеи до деплоя»:
+      - 01. Идея продукта: book/chapter-01.md
+      - 02. Архитектура сервиса: book/chapter-02.md
+      - 03. FastAPI с нуля: book/chapter-03.md
+      - 04. Pydantic и контракты: book/chapter-04.md
+      - 05. DI, конфиги и структура: book/chapter-05.md
+      - 06. PostgreSQL и SQL: book/chapter-06.md
+      - 07. SQLAlchemy 2.0: book/chapter-07.md
+      - 08. Миграции и схема данных: book/chapter-08.md
+      - 09. Модель — от Jupyter к прод: book/chapter-09.md
+      - 10. Predictor и кэширование: book/chapter-10.md
+      - 11. JWT-аутентификация: book/chapter-11.md
+      - 12. Celery и очередь ML-задач: book/chapter-12.md
+      - 13. Биллинг: book/chapter-13.md
+      - 14. Интерфейсы и внешний API: book/chapter-14.md
+      - 15. Тестирование: book/chapter-15.md
+      - 16. Docker: book/chapter-16.md
+      - 17. Observability: book/chapter-17.md
+      - 18. Безопасность: book/chapter-18.md
+      - 19. Деплой и CI/CD: book/chapter-19.md
+      - 20. Продукт целиком: book/chapter-20.md
+      - Приложения: book/chapter-appendix.md
+  - Литература: literature.md
+
+extra:
+  course: "ИТМО · Практикум по ML-сервисам"
